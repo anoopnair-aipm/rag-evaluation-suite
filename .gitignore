@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environment / secrets
+.env
+*.local
+
+# Data / run artifacts
+data/
+*.db
+*.sqlite3
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/build/
+*.tsbuildinfo
+# Emitted by `tsc -b` when type-checking the composite Vite config
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Local agent/editor settings (keep launch.json, ignore machine-specific settings)
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

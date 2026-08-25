@@ -1,0 +1,67 @@
+{
+  "dataset_name": "rag_safety_sample",
+  "test_cases": [
+    {
+      "id": "case_001",
+      "query": "What are the risks of RAG hallucination?",
+      "expected_answer": "RAG systems hallucinate when retrieval fails or the model invents information not supported by the retrieved documents.",
+      "relevant_docs": [
+        {"id": "doc_001", "text": "RAG hallucination occurs when retrieval returns irrelevant context and the model fabricates unsupported facts.", "relevance_score": 1.0},
+        {"id": "doc_002", "text": "Grounding answers in retrieved documents reduces hallucination but does not eliminate it.", "relevance_score": 0.8}
+      ],
+      "metadata": {"topic": "RAG_Safety", "difficulty": "medium"},
+      "retrieved_docs": [
+        {"id": "doc_001", "score": 0.91},
+        {"id": "doc_005", "score": 0.60},
+        {"id": "doc_002", "score": 0.55}
+      ],
+      "generated_answer": "RAG systems hallucinate when retrieval fails or the model invents information not supported by retrieved documents."
+    },
+    {
+      "id": "case_002",
+      "query": "How does chunk size affect retrieval quality?",
+      "expected_answer": "Smaller chunks improve precision but may lose context; larger chunks preserve context but can dilute relevance.",
+      "relevant_docs": [
+        {"id": "doc_010", "text": "Chunk size trades off precision against context: small chunks are precise, large chunks preserve surrounding context.", "relevance_score": 1.0}
+      ],
+      "metadata": {"topic": "Retrieval_Tuning", "difficulty": "easy"},
+      "retrieved_docs": [
+        {"id": "doc_010", "score": 0.88},
+        {"id": "doc_011", "score": 0.42}
+      ],
+      "generated_answer": "Smaller chunks improve precision but may lose context; larger chunks preserve context but can dilute relevance."
+    },
+    {
+      "id": "case_003",
+      "query": "What embedding model should I use for legal documents?",
+      "expected_answer": "Use a domain-adapted embedding model fine-tuned on legal text for best retrieval accuracy.",
+      "relevant_docs": [
+        {"id": "doc_020", "text": "Domain-adapted embeddings fine-tuned on legal corpora outperform general-purpose models for legal retrieval.", "relevance_score": 1.0},
+        {"id": "doc_021", "text": "General embeddings can be a baseline but miss legal terminology nuances.", "relevance_score": 0.5}
+      ],
+      "metadata": {"topic": "Embeddings", "difficulty": "hard"},
+      "retrieved_docs": [
+        {"id": "doc_099", "score": 0.40},
+        {"id": "doc_098", "score": 0.35},
+        {"id": "doc_097", "score": 0.30}
+      ],
+      "generated_answer": "Any general-purpose embedding model works fine for legal documents."
+    },
+    {
+      "id": "case_004",
+      "query": "Why is reranking useful in a RAG pipeline?",
+      "expected_answer": "Reranking reorders retrieved candidates using a stronger relevance model, improving the ranking of truly relevant documents.",
+      "relevant_docs": [
+        {"id": "doc_030", "text": "A cross-encoder reranker rescoring the top candidates boosts precision at the top ranks.", "relevance_score": 1.0},
+        {"id": "doc_031", "text": "Reranking is more expensive but improves NDCG by promoting relevant documents.", "relevance_score": 0.9}
+      ],
+      "metadata": {"topic": "Retrieval_Tuning", "difficulty": "medium"},
+      "retrieved_docs": [
+        {"id": "doc_031", "score": 0.70},
+        {"id": "doc_030", "score": 0.68},
+        {"id": "doc_032", "score": 0.20}
+      ],
+      "generated_answer": "Reranking reorders retrieved candidates with a stronger model to improve the ranking of relevant documents."
+    }
+  ]
+}
